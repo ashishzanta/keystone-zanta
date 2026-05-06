@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zanta, AI Sales Automation for Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#080806;--white:#FAFAF6;--cream:#F5F3EC;
+  --gold:#C9A96E;--gold-light:#E8D5A3;--gold-dim:#7A6240;
+  --ink:#1C1B17;--mid:#3A3830;--muted:#7A7870;
+  --rule:#2E2C26;--rule-light:#E8E5DC;
+  --g:#1A3828;--g2:#2A5C3F;--g-pale:#E8F2EC;
+  --fd:'Cormorant Garamond',serif;--fb:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--black);color:var(--white);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1),transform 0.8s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 6%;display:flex;align-items:center;justify-content:space-between;height:66px;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(8,8,6,0.93);backdrop-filter:blur(20px);border-bottom-color:var(--rule)}
+.logo{font-family:var(--fd);font-size:26px;font-weight:600;color:var(--white);letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo-mark{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:pdot 2.5s ease-in-out infinite}
+@keyframes pdot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.6}}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{font-size:12px;font-weight:400;color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s;letter-spacing:.08em;text-transform:uppercase}
+.nav-links a:hover{color:var(--white)}
+.nav-pill{background:transparent!important;border:1px solid var(--gold)!important;color:var(--gold)!important;padding:8px 20px;border-radius:3px;font-weight:500!important;transition:background .2s,color .2s!important}
+.nav-pill:hover{background:var(--gold)!important;color:var(--black)!important}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 6% 80px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,169,110,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.05) 1px,transparent 1px);background-size:80px 80px;animation:gshift 25s linear infinite}
+@keyframes gshift{0%{transform:translate(0,0)}100%{transform:translate(80px,80px)}}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.orb1{width:600px;height:600px;background:rgba(26,56,40,.35);top:-150px;right:-150px;animation:forb 9s ease-in-out infinite}
+.orb2{width:350px;height:350px;background:rgba(201,169,110,.07);bottom:80px;left:-80px;animation:forb 13s ease-in-out infinite reverse}
+@keyframes forb{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-25px) scale(1.06)}66%{transform:translate(-25px,30px) scale(.94)}}
+
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;animation:fup .8s cubic-bezier(.16,1,.3,1) .2s both}
+.eline{width:28px;height:1px;background:var(--gold);flex-shrink:0}
+h1{font-family:var(--fd);font-size:clamp(52px,6vw,82px);font-weight:600;line-height:1.0;letter-spacing:-.01em;color:var(--white);margin-bottom:28px;animation:fup .9s cubic-bezier(.16,1,.3,1) .35s both}
+h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:16px;color:rgba(255,255,255,.48);line-height:1.8;font-weight:300;margin-bottom:44px;max-width:400px;animation:fup 1s cubic-bezier(.16,1,.3,1) .5s both}
+.hero-actions{display:flex;align-items:center;gap:20px;animation:fup 1s cubic-bezier(.16,1,.3,1) .65s both}
+.btn-gold{background:var(--gold);color:var(--black);padding:14px 30px;border-radius:3px;font-family:var(--fb);font-size:13px;font-weight:500;text-decoration:none;border:none;cursor:pointer;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,transform .15s;display:inline-block}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-ghost{color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;display:flex;align-items:center;gap:8px;transition:color .2s;letter-spacing:.06em;text-transform:uppercase}
+.btn-ghost:hover{color:var(--white)}
+.btn-ghost svg{transition:transform .2s}
+.btn-ghost:hover svg{transform:translateX(4px)}
+.hero-stats{display:flex;gap:40px;margin-top:52px;padding-top:40px;border-top:1px solid var(--rule);animation:fup 1s cubic-bezier(.16,1,.3,1) .8s both}
+.sn{font-family:var(--fd);font-size:40px;font-weight:600;color:var(--gold);letter-spacing:-.02em;line-height:1;display:block}
+.sl{font-size:11px;color:rgba(255,255,255,.35);margin-top:5px;display:block;letter-spacing:.06em}
+@keyframes fup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-demos{display:flex;flex-direction:column;gap:18px;animation:fup 1.1s cubic-bezier(.16,1,.3,1) .4s both}
+.demo-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;backdrop-filter:blur(10px)}
+.dc-header{padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.06)}
+.dc-dot{width:6px;height:6px;border-radius:50%}
+.dr{background:#FF5F57}.dy{background:#FFBD2E}.dg{background:#28C840}
+.dc-title{font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.05em;margin-left:4px;text-transform:uppercase}
+.dc-icon{margin-left:auto;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.wa-ic{background:#25D366}
+.wa-ic svg{width:12px;height:12px;fill:white}
+
+.chat-body{padding:14px;max-height:180px;overflow:hidden}
+.msg{margin-bottom:9px;display:flex;gap:7px;align-items:flex-end}
+.msg.usr{flex-direction:row-reverse}
+.av{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
+.av.b{background:var(--g2);color:rgba(255,255,255,.8)}
+.av.u{background:var(--mid);color:rgba(255,255,255,.6)}
+.bubble{padding:7px 11px;border-radius:11px;font-size:12px;line-height:1.5;max-width:200px}
+.msg.bot .bubble{background:rgba(255,255,255,.07);color:rgba(255,255,255,.82);border-bottom-left-radius:3px}
+.msg.usr .bubble{background:var(--g2);color:rgba(255,255,255,.9);border-bottom-right-radius:3px}
+.typing{display:flex;align-items:center;gap:3px;padding:9px 12px}
+.td{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.3);animation:tb 1.4s ease-in-out infinite}
+.td:nth-child(2){animation-delay:.2s}.td:nth-child(3){animation-delay:.4s}
+@keyframes tb{0%,60%,100%{transform:translateY(0);opacity:.3}30%{transform:translateY(-6px);opacity:1}}
+
+.voice-card .dc-header{background:rgba(26,56,40,.3)}
+.vbody{padding:18px 16px}
+.vcaller{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.cav{width:44px;height:44px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:18px;color:var(--gold);font-weight:600;flex-shrink:0;border:2px solid rgba(201,169,110,.25)}
+.cname{font-size:13px;font-weight:500;color:var(--white);margin-bottom:2px}
+.csub{font-size:10px;color:rgba(255,255,255,.38);letter-spacing:.04em}
+.ctimer{font-family:var(--fd);font-size:13px;color:var(--gold);margin-left:auto;letter-spacing:.08em}
+
+.waveform{display:flex;align-items:center;justify-content:center;gap:3px;height:44px;margin-bottom:14px}
+.wb{width:3px;border-radius:3px;background:rgba(42,92,63,.6);animation:wa 1.2s ease-in-out infinite;transition:background .4s}
+.waveform.active .wb{background:var(--gold)}
+.wb:nth-child(1){height:10px;animation-delay:0s}
+.wb:nth-child(2){height:18px;animation-delay:.1s}
+.wb:nth-child(3){height:30px;animation-delay:.2s}
+.wb:nth-child(4){height:42px;animation-delay:.3s}
+.wb:nth-child(5){height:34px;animation-delay:.15s}
+.wb:nth-child(6){height:44px;animation-delay:.25s}
+.wb:nth-child(7){height:38px;animation-delay:.05s}
+.wb:nth-child(8){height:26px;animation-delay:.35s}
+.wb:nth-child(9){height:42px;animation-delay:.1s}
+.wb:nth-child(10){height:34px;animation-delay:.2s}
+.wb:nth-child(11){height:22px;animation-delay:.3s}
+.wb:nth-child(12){height:14px;animation-delay:.05s}
+.wb:nth-child(13){height:30px;animation-delay:.15s}
+.wb:nth-child(14){height:18px;animation-delay:.25s}
+.wb:nth-child(15){height:10px;animation-delay:0s}
+@keyframes wa{0%,100%{transform:scaleY(.35);opacity:.5}50%{transform:scaleY(1);opacity:1}}
+
+.transcript{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px}
+.tline{font-size:11px;line-height:1.6;color:rgba(255,255,255,.45);margin-bottom:5px;display:flex;gap:8px}
+.tline:last-child{margin-bottom:0;color:rgba(255,255,255,.78)}
+.tsp{font-weight:500;letter-spacing:.04em;flex-shrink:0}
+.tsp.ai{color:var(--gold)}.tsp.us{color:#5DCAA5}
+
+.live-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4ADE80;margin-left:auto}
+.ldot{width:6px;height:6px;border-radius:50%;background:#4ADE80;animation:pdot 1.5s ease-in-out infinite}
+
+.vcontrols{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.vcb{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.1);background:transparent;cursor:pointer;transition:all .2s}
+.vcb:hover{border-color:var(--gold);background:rgba(201,169,110,.1)}
+.vcb svg{width:13px;height:13px;stroke:rgba(255,255,255,.45);fill:none;stroke-width:1.5;stroke-linecap:round}
+.vcb.end{width:42px;height:42px;background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.3)}
+.vcb.end svg{stroke:#EF4444;width:15px;height:15px}
+.vcb.end:hover{background:rgba(239,68,68,.3)}
+
+.band{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:22px 6%;display:flex;align-items:center;gap:36px;overflow:hidden;background:rgba(255,255,255,.02)}
+.band-lbl{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-weight:500;white-space:nowrap}
+.band-sep{width:1px;height:16px;background:var(--rule);flex-shrink:0}
+.band-items{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.band-item{font-family:var(--fd);font-size:14px;font-weight:500;color:rgba(255,255,255,.18);letter-spacing:.04em;transition:color .3s;cursor:default}
+.band-item:hover{color:rgba(255,255,255,.5)}
+
+section{padding:96px 6%;position:relative}
+.inner{max-width:1160px;margin:0 auto}
+.stag{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.stag::before{content:'';width:20px;height:1px;background:var(--gold);flex-shrink:0}
+.stitle{font-family:var(--fd);font-size:clamp(32px,3.8vw,54px);font-weight:600;letter-spacing:-.01em;color:var(--white);line-height:1.08;margin-bottom:18px}
+.stitle em{font-style:italic;color:var(--gold)}
+.ssub{font-size:15px;color:rgba(255,255,255,.42);font-weight:300;line-height:1.8;max-width:480px}
+
+#how{background:rgba(255,255,255,.015)}
+.how-top{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:60px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.step{background:var(--black);padding:36px 28px;position:relative;overflow:hidden;transition:background .3s}
+.step::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--g2),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.step:hover{background:rgba(255,255,255,.025)}.step:hover::after{transform:scaleX(1)}
+.s-num{font-family:var(--fd);font-size:52px;font-weight:400;color:rgba(255,255,255,.05);line-height:1;margin-bottom:20px;display:block}
+.s-icon{width:42px;height:42px;border-radius:10px;background:rgba(26,56,40,.4);border:1px solid rgba(42,92,63,.4);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.s-icon svg{width:17px;height:17px;stroke:rgba(90,180,120,.9);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.step h3{font-family:var(--fd);font-size:20px;font-weight:600;color:var(--white);letter-spacing:-.01em;margin-bottom:10px;line-height:1.25}
+.step p{font-size:13px;color:rgba(255,255,255,.38);line-height:1.7;font-weight:300}
+
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:16px;overflow:hidden;margin-top:52px}
+.why-card{background:var(--black);padding:36px 28px;transition:background .3s}
+.why-card:hover{background:rgba(255,255,255,.022)}
+.why-num{font-family:var(--fd);font-size:54px;font-weight:600;color:var(--gold);letter-spacing:-.03em;line-height:1;margin-bottom:14px;display:block}
+.why-card h3{font-family:var(--fd);font-size:20px;font-weight:600;color:var(--white);letter-spacing:-.01em;margin-bottom:10px}
+.why-card p{font-size:13px;color:rgba(255,255,255,.38);font-weight:300;line-height:1.7}
+
+#pricing{background:rgba(255,255,255,.015)}
+.p-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.pcw{background:rgba(255,255,255,.03);border:1px solid var(--rule);border-radius:20px;overflow:hidden}
+.pct{background:var(--g);padding:40px 40px 32px;position:relative;overflow:hidden}
+.pct::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 80% 20%,rgba(201,169,110,.12) 0%,transparent 60%)}
+.pfrom{font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:10px;display:block;position:relative;z-index:1}
+.pamt{font-family:var(--fd);font-size:62px;font-weight:600;color:var(--white);letter-spacing:-.04em;line-height:1;position:relative;z-index:1}
+.pamt span{font-size:20px;font-weight:400;opacity:.45}
+.ptag{font-size:13px;color:rgba(255,255,255,.38);margin-top:10px;font-weight:300;font-style:italic;font-family:var(--fd);position:relative;z-index:1}
+.pcb{padding:28px 32px;background:rgba(0,0,0,.2)}
+.pf{display:flex;align-items:flex-start;gap:12px;font-size:13px;color:rgba(255,255,255,.55);padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.5}
+.pf:last-of-type{border-bottom:none;margin-bottom:24px}
+.pck{width:18px;height:18px;border-radius:50%;flex-shrink:0;background:rgba(42,92,63,.4);border:1px solid rgba(42,92,63,.6);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.pck svg{width:9px;height:9px;stroke:rgba(90,180,120,.9);fill:none;stroke-width:2;stroke-linecap:round}
+.btn-go{display:block;text-align:center;border:1px solid var(--gold);color:var(--gold);padding:13px 20px;border-radius:4px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:all .2s;font-family:var(--fb)}
+.btn-go:hover{background:var(--gold);color:var(--black)}
+
+.cta-sec{padding:100px 6%;text-align:center;position:relative;overflow:hidden;background:var(--g)}
+.cta-sec::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,169,110,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.04) 1px,transparent 1px);background-size:60px 60px}
+.cta-sec h2{font-family:var(--fd);font-size:clamp(36px,5vw,66px);font-weight:600;color:var(--white);letter-spacing:-.02em;margin-bottom:16px;line-height:1.05;position:relative;z-index:1}
+.cta-sec h2 em{font-style:italic;color:var(--gold)}
+.cta-sec p{font-size:15px;color:rgba(255,255,255,.4);margin-bottom:40px;font-weight:300;position:relative;z-index:1}
+.btn-cta{background:var(--gold);color:var(--black);padding:16px 40px;border-radius:3px;font-size:13px;font-weight:500;font-family:var(--fb);text-decoration:none;display:inline-block;letter-spacing:.08em;text-transform:uppercase;transition:all .2s;position:relative;z-index:1}
+.btn-cta:hover{background:var(--gold-light);transform:translateY(-2px)}
+.cta-sub{margin-top:14px;font-size:12px;color:rgba(255,255,255,.22);position:relative;z-index:1}
+
+footer{padding:36px 6%;border-top:1px solid var(--rule);background:var(--black);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.f-logo{font-family:var(--fd);font-size:20px;font-weight:600;color:var(--white);letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.f-ld{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.f-links{display:flex;gap:24px;list-style:none}
+.f-links a{font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:.06em;transition:color .2s;text-transform:uppercase}
+.f-links a:hover{color:var(--white)}
+.f-copy{font-size:11px;color:rgba(255,255,255,.18);letter-spacing:.02em}
+
+/* hide hamburger on desktop */
+.hamburger{display:none}
+@media(max-width:900px){
+  .how-top{grid-template-columns:1fr;gap:20px}
+  .steps{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .p-wrap{grid-template-columns:1fr;gap:40px}
+}
+
+/* ── MOBILE ── */
+@media(max-width:640px){
+  /* Nav, hamburger */
+  nav{padding:0 5%;height:58px}
+  .nav-links{display:none;position:fixed;inset:0;top:58px;background:rgba(8,8,6,0.98);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:36px;z-index:199}
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:15px;letter-spacing:.1em}
+  .nav-pill{padding:12px 32px}
+  .hamburger{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border:none;background:transparent;z-index:300}
+  .hamburger span{display:block;width:22px;height:1.5px;background:var(--white);border-radius:2px;transition:transform .3s, opacity .3s}
+  .hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+  /* Hero */
+  .hero{padding:90px 5% 60px;min-height:auto}
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  h1{font-size:clamp(42px,11vw,56px)}
+  .hero-sub{font-size:15px;max-width:100%}
+  .hero-actions{flex-direction:column;align-items:flex-start;gap:16px}
+  .btn-gold{width:100%;text-align:center;padding:15px 24px;font-size:14px}
+  .hero-stats{gap:28px;flex-wrap:wrap}
+  .sn{font-size:32px}
+  .orb1{width:300px;height:300px;top:-80px;right:-80px}
+  .orb2{width:200px;height:200px}
+
+  /* Demo cards */
+  .hero-demos{gap:14px}
+  .bubble{max-width:calc(100vw - 120px)}
+  .csub{font-size:9px}
+
+  /* Band */
+  .band{flex-direction:column;align-items:flex-start;gap:14px;padding:20px 5%}
+  .band-sep{display:none}
+  .band-items{gap:18px}
+
+  /* Sections */
+  section{padding:64px 5%}
+  .stitle{font-size:clamp(28px,8vw,40px)}
+  .ssub{font-size:14px}
+
+  /* How it works */
+  .how-top{margin-bottom:36px}
+  .steps{grid-template-columns:1fr}
+  .step{padding:28px 22px}
+  .s-num{font-size:40px}
+
+  /* Why */
+  .why-grid{grid-template-columns:1fr}
+  .why-card{padding:28px 22px}
+  .why-num{font-size:44px}
+
+  /* Pricing */
+  .pct{padding:28px 24px 22px}
+  .pamt{font-size:50px}
+  .pcb{padding:22px 24px}
+
+  /* CTA */
+  .cta-sec{padding:72px 5%}
+  .btn-cta{padding:15px 32px;width:100%;max-width:280px}
+
+  /* Footer */
+  footer{flex-direction:column;align-items:flex-start;gap:24px;padding:32px 5%}
+  .f-links{flex-wrap:wrap;gap:16px}
+  .f-copy{order:3}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="logo"><span class="logo-mark"></span>Zanta</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#how" class="nav-close">How it works</a></li>
+    <li><a href="#why" class="nav-close">Why Zanta</a></li>
+    <li><a href="#pricing" class="nav-close">Pricing</a></li>
+    <li><a href="https://zanta.tech">zanta.tech ↗</a></li>
+    <li><a href="#trial" class="nav-pill nav-close">Free trial</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow"><span class="eline"></span>AI for Indian real estate</div>
+      <h1>Your leads.<br><em>Converted.</em><br>Automatically.</h1>
+      <p class="hero-sub">Voice AI and WhatsApp automation built exclusively for real estate developers and brokers. Respond in 90 seconds. Book site visits while you sleep.</p>
+      <div class="hero-actions">
+        <a href="#trial" class="btn-gold">Start free trial</a>
+        <a href="#how" class="btn-ghost">See how it works<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="sn">90s</span><span class="sl">Response time</span></div>
+        <div><span class="sn">3×</span><span class="sl">More site visits</span></div>
+        <div><span class="sn">24/7</span><span class="sl">Always on</span></div>
+      </div>
+    </div>
+
+    <div class="hero-demos">
+      <!-- WhatsApp Demo -->
+      <div class="demo-card">
+        <div class="dc-header">
+          <span class="dc-dot dr"></span><span class="dc-dot dy"></span><span class="dc-dot dg"></span>
+          <span class="dc-title">WhatsApp AI, Skyline Residences</span>
+          <div class="dc-icon wa-ic">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+        </div>
+        <div class="chat-body" id="chat-body">
+          <div class="msg bot">
+            <div class="av b">Z</div>
+            <div class="bubble">Namaste! I'm Zanta for Skyline Residences. Are you looking for 2 BHK or 3 BHK?</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voice AI Demo -->
+      <div class="demo-card voice-card">
+        <div class="dc-header" style="background:rgba(26,56,40,.3)">
+          <span class="dc-dot dr"></span><span class="dc-dot dy"></span><span class="dc-dot dg"></span>
+          <span class="dc-title">Voice AI, Outbound call</span>
+          <div class="live-badge"><span class="ldot"></span>Live</div>
+        </div>
+        <div class="vbody">
+          <div class="vcaller">
+            <div class="cav">R</div>
+            <div>
+              <div class="cname">Rahul Sharma</div>
+              <div class="csub">Lead from 99acres · 3 BHK · Budget 1.2 Cr</div>
+            </div>
+            <span class="ctimer" id="ctimer">00:34</span>
+          </div>
+          <div class="waveform active" id="waveform">
+            <div class="wb"></div><div class="wb"></div><div class="wb"></div>
+            <div class="wb"></div><div class="wb"></div><div class="wb"></div>
+            <div class="wb"></div><div class="wb"></div><div class="wb"></div>
+            <div class="wb"></div><div class="wb"></div><div class="wb"></div>
+            <div class="wb"></div><div class="wb"></div><div class="wb"></div>
+          </div>
+          <div class="transcript">
+            <div class="tline"><span class="tsp ai">Zanta</span><span>Rahul ji, Tower B mein 3 BHK available hai. Possession Dec 2026. Site visit karein is weekend?</span></div>
+            <div class="tline" id="t2" style="opacity:0;transition:opacity .6s"><span class="tsp us">Rahul</span><span>Haan, Saturday ko free hoon.</span></div>
+            <div class="tline" id="t3" style="opacity:0;transition:opacity .6s"><span class="tsp ai">Zanta</span><span>Saturday 11 AM confirm. Address aur brochure WhatsApp pe bhej deta hoon.</span></div>
+          </div>
+          <div class="vcontrols">
+            <button class="vcb"><svg viewBox="0 0 16 16"><path d="M8 1v8M5 4a4 4 0 000 4M11 4a4 4 0 010 4M3 13a7 7 0 0010 0"/></svg></button>
+            <button class="vcb end"><svg viewBox="0 0 16 16"><path d="M1.5 9.5C1.5 5.36 4.86 2 9 2s7.5 3.36 7.5 7.5" stroke-linecap="round"/><path d="M1.5 9.5l2-2 1.8 1.8 1.7-1.8 1.8 1.8L10.5 7.5l2 2" stroke-linecap="round"/></svg></button>
+            <button class="vcb"><svg viewBox="0 0 16 16"><path d="M1 5.5h3l3.5-4v11L4 8.5H1zM11 4.5c1 1 1.5 2.5 1.5 3.5S12 10.5 11 11.5"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <span class="band-lbl">Serving teams across</span>
+  <div class="band-sep"></div>
+  <div class="band-items">
+    <span class="band-item">Delhi NCR</span><span class="band-item">Mumbai</span>
+    <span class="band-item">Bengaluru</span><span class="band-item">Pune</span>
+    <span class="band-item">Hyderabad</span><span class="band-item">Ahmedabad</span><span class="band-item">Jaipur</span>
+  </div>
+</div>
+
+<section id="how">
+  <div class="inner">
+    <div class="how-top reveal">
+      <div>
+        <span class="stag">How it works</span>
+        <h2 class="stitle">From inquiry to<br>booked visit <em>in minutes</em></h2>
+      </div>
+      <p class="ssub">Zanta handles your entire top of funnel, qualification, follow-up, and scheduling, so your sales team only speaks to buyers who are ready to visit.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal rd1">
+        <span class="s-num">01</span>
+        <div class="s-icon"><svg viewBox="0 0 20 20"><path d="M2 4h16v12a1 1 0 01-1 1H3a1 1 0 01-1-1V4z"/><path d="M2 4l8 7 8-7"/></svg></div>
+        <h3>Lead arrives from any source</h3>
+        <p>99acres, MagicBricks, Housing.com, Facebook, Instagram, Zanta responds within 90 seconds in Hindi or English, every single time.</p>
+      </div>
+      <div class="step reveal rd2">
+        <span class="s-num">02</span>
+        <div class="s-icon"><svg viewBox="0 0 20 20"><path d="M10 2C5.58 2 2 5.13 2 9c0 2.38 1.19 4.47 3 5.74V17l3.5-2c.49.06.99.1 1.5.1 4.42 0 8-3.13 8-7s-3.58-7-8-7z"/></svg></div>
+        <h3>WhatsApp AI qualifies the buyer</h3>
+        <p>Budget, BHK preference, possession timeline, loan status, Zanta gathers everything before your team ever picks up the phone.</p>
+      </div>
+      <div class="step reveal rd3">
+        <span class="s-num">03</span>
+        <div class="s-icon"><svg viewBox="0 0 20 20"><path d="M6.5 2h7a1 1 0 011 1v14a1 1 0 01-1 1h-7a1 1 0 01-1-1V3a1 1 0 011-1z"/><path d="M8 6h4M8 9h3"/></svg></div>
+        <h3>Voice AI books the site visit</h3>
+        <p>When intent is confirmed, our voice agent calls in Hindi to schedule. CRM updates automatically. Your team walks in prepared to close.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="inner">
+    <div class="reveal">
+      <span class="stag">Why Zanta</span>
+      <h2 class="stitle">Built for Indian real estate.<br><em>Not adapted for it.</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal rd1"><span class="why-num">90s</span><h3>Instant response</h3><p>Most brokers respond in 4–6 hours. Zanta responds in 90 seconds, before your competitor even sees the notification.</p></div>
+      <div class="why-card reveal rd2"><span class="why-num">हिं</span><h3>Hindi-first AI</h3><p>Zanta speaks fluent Hindi and Hinglish, not translated English. Buyers across Delhi, Noida and Gurgaon respond naturally.</p></div>
+      <div class="why-card reveal rd3"><span class="why-num">3×</span><h3>More site visits</h3><p>Builders using Zanta report 3× more site visits from the same lead volume. Qualification and scheduling, fully automated.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="inner">
+    <div class="p-wrap">
+      <div class="reveal">
+        <span class="stag">Pricing</span>
+        <h2 class="stitle">Priced for your<br>scale. <em>Not ours.</em></h2>
+        <p class="ssub" style="margin-bottom:24px">Every real estate business is different. A solo broker in Noida and a developer running 12 projects in 4 cities need very different things.</p>
+        <p class="ssub">So we don't do fixed plans. Tell us about your setup and we'll build exactly what you need.</p>
+      </div>
+      <div class="pcw reveal rd2">
+        <div class="pct">
+          <span class="pfrom">Starting from</span>
+          <div class="pamt">₹200<span>/lead</span></div>
+          <div class="ptag">Curated and customised as per your need</div>
+        </div>
+        <div class="pcb">
+          <div class="pf"><span class="pck"><svg viewBox="0 0 9 9"><path d="M1 4.5l2.5 2.5 4.5-4.5"/></svg></span>WhatsApp AI, Voice AI, or both, your call</div>
+          <div class="pf"><span class="pck"><svg viewBox="0 0 9 9"><path d="M1 4.5l2.5 2.5 4.5-4.5"/></svg></span>One project or twenty, scales with you</div>
+          <div class="pf"><span class="pck"><svg viewBox="0 0 9 9"><path d="M1 4.5l2.5 2.5 4.5-4.5"/></svg></span>CRM integrations, custom flows, dashboards</div>
+          <div class="pf"><span class="pck"><svg viewBox="0 0 9 9"><path d="M1 4.5l2.5 2.5 4.5-4.5"/></svg></span>14-day free trial, no credit card needed</div>
+          <a href="mailto:hello@zanta.tech" class="btn-go">Get a custom quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-sec" id="trial">
+  <h2 class="reveal">Never miss a lead <em>again.</em></h2>
+  <p class="reveal rd1">Start your free 14-day trial. No setup fee. No commitment.</p>
+  <a href="mailto:hello@zanta.tech" class="btn-cta reveal rd2">Get started free</a>
+  <p class="cta-sub reveal rd3">Or WhatsApp us directly, +91 98XXX XXXXX</p>
+</div>
+
+<footer>
+  <a href="#" class="f-logo"><span class="f-ld"></span>Zanta</a>
+  <ul class="f-links">
+    <li><a href="#how">How it works</a></li><li><a href="#why">Why Zanta</a></li>
+    <li><a href="#pricing">Pricing</a></li><li><a href="https://zanta.tech">zanta.tech</a></li>
+    <li><a href="mailto:hello@zanta.tech">Contact</a></li>
+  </ul>
+  <span class="f-copy">© 2026 Zanta. All rights reserved.</span>
+</footer>
+
+<script>
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// WhatsApp chat animation
+const chatBody=document.getElementById('chat-body');
+const script=[
+  {r:'usr',t:'3 BHK, budget 1.2 Cr, possession within 2 years'},
+  {r:'bot',t:'Perfect match! Tower B, floors 12–18. Possession Dec 2026. Shall I book a site visit this weekend?'},
+  {r:'usr',t:'Yes, Saturday morning works'},
+  {r:'bot',t:'Saturday 11 AM confirmed ✓ Sending address and brochure on WhatsApp now.'},
+  {r:'bot',t:'Is there anything specific you want to check during the visit, parking, view, floor plan?'},
+  {r:'usr',t:'Yes, corner unit and park view preferred'},
+];
+let idx=0;
+function addMsg(m){
+  const d=document.createElement('div');d.className='msg '+m.r;
+  d.style.cssText='opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s';
+  const a=document.createElement('div');a.className='av '+(m.r==='bot'?'b':'u');a.textContent=m.r==='bot'?'Z':'R';
+  const b=document.createElement('div');b.className='bubble';b.textContent=m.t;
+  d.appendChild(a);d.appendChild(b);chatBody.appendChild(d);
+  chatBody.scrollTop=chatBody.scrollHeight;
+  requestAnimationFrame(()=>{d.style.opacity='1';d.style.transform='translateY(0)'});
+}
+function addTyping(){
+  const d=document.createElement('div');d.className='msg bot';d.id='typ';
+  const a=document.createElement('div');a.className='av b';a.textContent='Z';
+  const b=document.createElement('div');b.className='bubble';
+  b.innerHTML='<div class="typing"><div class="td"></div><div class="td"></div><div class="td"></div></div>';
+  d.appendChild(a);d.appendChild(b);chatBody.appendChild(d);
+  chatBody.scrollTop=chatBody.scrollHeight;
+}
+function removeTyping(){const t=document.getElementById('typ');if(t)t.remove();}
+function runChat(){
+  if(idx>=script.length){
+    setTimeout(()=>{idx=0;chatBody.innerHTML='';addMsg({r:'bot',t:"Namaste! I'm Zanta for Skyline Residences. Are you looking for 2 BHK or 3 BHK?"});setTimeout(runChat,2200)},3000);
+    return;
+  }
+  const m=script[idx++];
+  if(m.r==='bot'){addTyping();setTimeout(()=>{removeTyping();addMsg(m);setTimeout(runChat,2600)},1500);}
+  else{addMsg(m);setTimeout(runChat,1800);}
+}
+setTimeout(runChat,2200);
+
+// Call timer
+let sec=34;
+const timerEl=document.getElementById('ctimer');
+setInterval(()=>{sec++;timerEl.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000);
+
+// Transcript reveal
+setTimeout(()=>document.getElementById('t2').style.opacity='1',2800);
+setTimeout(()=>document.getElementById('t3').style.opacity='1',5600);
+
+// Waveform alternation
+const wf=document.getElementById('waveform');
+let aiTurn=true;
+setInterval(()=>{
+  aiTurn=!aiTurn;
+  const bars=wf.querySelectorAll('.wb');
+  if(aiTurn){wf.classList.add('active');bars.forEach(b=>b.style.animationDuration=(0.7+Math.random()*0.9)+'s');}
+  else{wf.classList.remove('active');bars.forEach(b=>b.style.animationDuration=(1.2+Math.random()*1.4)+'s');}
+},3200);
+// Hamburger menu
+const hbg=document.getElementById('hamburger');
+const navLinks=document.getElementById('nav-links');
+hbg.addEventListener('click',()=>{
+  hbg.classList.toggle('open');
+  navLinks.classList.toggle('open');
+  document.body.style.overflow=navLinks.classList.contains('open')?'hidden':'';
+});
+document.querySelectorAll('.nav-close').forEach(a=>a.addEventListener('click',()=>{
+  hbg.classList.remove('open');
+  navLinks.classList.remove('open');
+  document.body.style.overflow='';
+}));
+</script>
+</body>
+</html>
